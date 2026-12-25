@@ -1,10 +1,10 @@
 {
   "source": "kppp.karnataka.gov.in",
   "source_mode": "live",
-  "updated_at": "2026-12-25T19:21:52+05:30",
+  "updated_at": "2026-12-25T19:22:45+05:30",
   "feeds": {
-    "Services": "unavailable",
-    "Auctions": "unavailable"
+    "Services": "ok",
+    "Auctions": "ok"
   },
   "active_count": 44,
   "tenders": [
@@ -28,7 +28,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "DME/2026-27/SE0862",
@@ -50,7 +50,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "DPI/2026-27/SE0563",
@@ -72,7 +72,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE10067",
@@ -94,7 +94,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE10070",
@@ -116,7 +116,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE10071",
@@ -138,7 +138,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE10072",
@@ -160,7 +160,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE10088",
@@ -182,7 +182,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE10094",
@@ -204,7 +204,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KPTCL/2026-27/SE2442",
@@ -226,7 +226,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSTDC/2026-27/SE0030/CALL-2",
@@ -248,7 +248,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "BMTC/2026-27/SE1516",
@@ -270,7 +270,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2025-26/SE2274/CALL-3",
@@ -292,7 +292,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE2865/CALL-3",
@@ -314,7 +314,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE2877/CALL-3",
@@ -336,7 +336,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE3979/CALL-2",
@@ -358,7 +358,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "DMA/2026-27/SE8926/CALL-2",
@@ -380,7 +380,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "HCK/2026-27/SE0221",
@@ -402,7 +402,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "RCUB/2026-27/SE0039",
@@ -424,7 +424,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "DMA/2026-27/SE8778/CALL-2",
@@ -446,7 +446,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4414",
@@ -468,7 +468,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4417",
@@ -490,7 +490,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4428",
@@ -512,7 +512,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4439",
@@ -534,7 +534,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "UAS/2026-27/SE0082/CALL-6",
@@ -556,7 +556,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2025-26/SE6966/CALL-11",
@@ -578,7 +578,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2025-26/SE7001/CALL-11",
@@ -600,7 +600,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE10080",
@@ -622,7 +622,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE10110",
@@ -644,7 +644,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KKRTC/2026-27/SE9123/CALL-4",
@@ -666,7 +666,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4667",
@@ -688,7 +688,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4676",
@@ -710,7 +710,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "RDPR/2026-27/SE4475/CALL-2",
@@ -732,7 +732,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "RDPR/2026-27/SE4644",
@@ -754,7 +754,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4575",
@@ -776,7 +776,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4585",
@@ -798,7 +798,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE3234",
@@ -820,7 +820,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4644",
@@ -842,7 +842,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4652",
@@ -864,7 +864,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4659",
@@ -886,7 +886,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2025-26/SE2643/CALL-4",
@@ -908,7 +908,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4484",
@@ -930,7 +930,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4716",
@@ -952,7 +952,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     },
     {
       "tender_id": "KSRTC/2026-27/SE4719",
@@ -974,7 +974,7 @@
       "docs_file": "",
       "portal_url": "https://kppp.karnataka.gov.in",
       "first_seen_at": "2026-12-25T19:18:37+05:30",
-      "last_updated_at": "2026-12-25T19:18:37+05:30"
+      "last_updated_at": "2026-12-25T19:22:45+05:30"
     }
   ]
 }
