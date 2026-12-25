@@ -13,3 +13,8 @@ downloads/
 *.docx
 *.xlsx
 *.zip
+
+# Decrypted local data and local credentials
+/site/data/
+.env*
+.portal-password*

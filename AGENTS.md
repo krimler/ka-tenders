@@ -4,10 +4,11 @@ Guidelines for humans and AI coding agents working in this repository.
 
 ## 1. Mission & Strict Scope
 
-Build a minimal, zero-server GitHub Pages portal that tracks **active Government of Karnataka tenders** from the **Karnataka Public Procurement Portal (KPPP)** (`kppp.karnataka.gov.in`) strictly for two service tracks:
+Build a minimal, zero-server GitHub Pages portal that tracks **active Government of Karnataka tenders** from the **Karnataka Public Procurement Portal (KPPP)** (`kppp.karnataka.gov.in`) strictly for five service tracks:
 
 - **Include — Hospitality Operations & Leasing (ADR-0001):** Running, operating, managing, or leasing canteens, cafés, coffee/tea counters, refreshment stalls, food courts, hostel/institutional messes, catering services, and hotels, guest houses, circuit houses, or tourist lodges.
 - **Include — Software, AI & Security Services (ADR-0005):** Building software/web/mobile apps or AI/ML/GenAI systems, IT/AI consulting & advisory, and software/AI cybersecurity (VAPT, CERT-In audits, app security, SOC, AI security assessments).
+- **Include — AI Training, Government Workshops and Surveys (ADR-0008):** Three separate Services tracks. Keep at most 250 active listings per track across all five tracks.
 - **Exclude (Hard Boundary):**
   - Any **Goods / Supply / Hardware / Networking** tender (groceries, utensils, kitchen equipment, furniture, linens, laptops, desktops, servers, racks, printers, CCTV, UPS, LAN/WAN, Wi-Fi, fiber/structured cabling, routers, switches, leased lines, networking infrastructure).
   - Any **Civil Works / Maintenance** tender (building, renovating, or repairing structures).

@@ -7,6 +7,18 @@ const TRACKS = {
     subtitle: "Active KPPP tenders for software/AI builds, IT/AI consulting, and software/AI security — excluding hardware & networking.",
     types: ["Software & AI Build", "AI & IT Consulting", "Software & AI Security"],
   },
+  training: {
+    subtitle: "Courses and workshops teaching AI, machine learning and generative AI skills.",
+    types: ["AI Training"],
+  },
+  workshops: {
+    subtitle: "Government workshops, skills programmes and training for public employees and communities.",
+    types: ["Government Workshops"],
+  },
+  surveys: {
+    subtitle: "Field studies, crop mapping, GIS and technical survey consulting.",
+    types: ["Surveys"],
+  },
 };
 
 const state = { track: "canteen", tenders: [], selectedId: null, docsCache: {}, docQuery: "" };
@@ -51,9 +63,11 @@ function setTrack(track) {
   state.track = track;
   state.selectedId = null;
   const slider = document.querySelector(".track-slider");
-  slider.classList.toggle("is-it", track === "it");
+  for (const id of ["search", "closing", "max-emd"]) document.getElementById(id).value = "";
   slider.querySelectorAll(".slider-btn").forEach((btn) => {
     const active = btn.dataset.track === track;
+    const count = state.tenders.filter(t => TRACKS[btn.dataset.track].types.includes(t.facility_type)).length;
+    btn.dataset.count = count;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-selected", String(active));
   });
@@ -88,6 +102,7 @@ function getFiltered() {
 }
 
 async function loadTenderDocs(t) {
+  if (window.portalData) return window.portalData[t.docs_file]?.documents || t.attachments || [];
   if (!t.docs_file) return t.attachments || [];
   if (state.docsCache[t.tender_id]) return state.docsCache[t.tender_id];
   try {
@@ -255,8 +270,7 @@ function render() {
 }
 
 async function init() {
-  const res = await fetch("data/tenders.json");
-  const data = await res.json();
+  const data = window.portalData?.["data/tenders.json"] ?? await (await fetch("data/tenders.json")).json();
   const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
   state.tenders = (data.tenders || []).filter(t => t.bid_submission_end_date >= today);
   const feeds = Object.entries(data.feeds || {}).map(([name, status]) => name + " " + status).join(" · ");

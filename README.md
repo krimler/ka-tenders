@@ -1,20 +1,23 @@
-# Karnataka KPPP Services Portal (Canteen & IT)
+# Karnataka KPPP Services Portal
 
-A minimal, zero-server GitHub Pages portal that periodically syncs active **Government of Karnataka (KPPP)** tenders across two tracks—automatically pruning expired listings and their attached document files so operators can filter and search bidding details in one place.
+A minimal, zero-server GitHub Pages portal that periodically syncs active **Government of Karnataka (KPPP)** tenders across five tracks—automatically pruning expired listings and their attached document files so operators can filter and search bidding details in one place.
 
-Each sync keeps the newest 250 active hospitality tenders and the newest 250 active IT tenders (500 maximum). Publication date determines recency, with first-seen date as a fallback. Older entries and their extracted documents are removed when a track exceeds its limit.
+Each sync keeps the newest 250 active tenders in each of five tracks (1,250 maximum). Publication date determines recency, with first-seen date as a fallback. Older entries and their extracted documents are removed when a track exceeds its limit.
 
 ## Tracks & Scope
 
 - **Source:** Karnataka Public Procurement Portal ([kppp.karnataka.gov.in](https://kppp.karnataka.gov.in))
 - **Canteen & Hospitality Operations (ADR-0001):** Running, managing, or leasing canteens, cafés, tea/snacks stalls, refreshment rooms, food courts, hostel/hospital messes, catering services, and hotels/guest houses (`SERVICES` and `AUCTION`).
 - **IT, AI & Security Services (ADR-0005):** Custom software & AI builds, AI/IT consulting, and software/AI cybersecurity audits (`VAPT`, `CERT-In`, appsec, AI red-teaming) (`SERVICES` only).
+- **AI Training** covers teaching AI, machine learning and generative AI skills.
+- **Government Workshops** covers public training, skills and capacity building programmes.
+- **Surveys** covers field surveys, GIS, crop surveys and technical survey consulting.
 - **Hard Exclusions:** Goods/supply purchases, civil works, and all hardware & networking tenders (laptops, servers, racks, printers, CCTV, UPS, LAN/WAN, Wi-Fi, cabling, routers, switches, leased lines, bandwidth).
 
 ## Repository Layout
 
 - `AGENTS.md` — Coding, scope, and ADR-first workflow rules.
-- `docs/adr/` — Architecture Decision Records (`0000`–`0006`).
+- `docs/adr/` — Architecture Decision Records (`0000`–`0009`).
 - `scripts/probe_kppp.py` — Zero-dependency KPPP endpoint probe.
 - `scripts/filter_tenders.py` — Operations/services classifier and hard exclusions.
 - `scripts/extract_docs.py` — Attached document text extractor and cascade orphan pruner.
@@ -27,9 +30,16 @@ Each sync keeps the newest 250 active hospitality tenders and the newest 250 act
 
 The daily 06:00 IST job checks public KPPP listings. A partial or unavailable feed means coverage may be incomplete. Previously collected tenders remain until expiry or eviction. Verify the exact cutoff time and attachments on KPPP using the tender number. Automated document extraction is separate from listing sync.
 
+## Password protection
+
+GitHub Pages publishes only the unlock screen and encrypted snapshot in `gate/`. GitHub Actions reads `PORTAL_PASSWORD` during restore and encryption. Use Node 22+ and a high-entropy password. The source repository and pre-migration history are public. Keep decrypted data under ignored `site/data/` and never stage credentials. To rotate the password, restore with the previous secret, encrypt with the new secret, update Actions and publish the new bundle. Older copies remain accessible with the previous password.
+
 ## Local Development
 
 ```bash
+# With PORTAL_PASSWORD supplied through the environment, restore the local index
+node scripts/portal.mjs restore
+
 # Run tests
 python3 -m unittest discover -s tests -v
 
@@ -41,4 +51,6 @@ python3 scripts/sync_tenders.py --prune-only
 
 # Attempt live KPPP sync
 python3 scripts/sync_tenders.py --live
+python3 scripts/validate.py
+node scripts/portal.mjs seal
 ```

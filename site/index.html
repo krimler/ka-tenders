@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Karnataka Tenders — Canteen &amp; IT (KPPP)</title>
+  <title>Karnataka Tenders — KPPP Services</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,13 +13,16 @@
       <p class="subtitle" id="track-subtitle">Active KPPP tenders for running canteens, cafés, messes, and hotels — excluding supplies &amp; civil works.</p>
     </div>
     <div class="topbar-right">
-      <div class="track-slider" role="tablist" aria-label="Tender category">
-        <div class="slider-thumb" id="slider-thumb" aria-hidden="true"></div>
-        <button type="button" role="tab" class="slider-btn active" data-track="canteen" aria-selected="true">Canteen &amp; Hospitality</button>
-        <button type="button" role="tab" class="slider-btn" data-track="it" aria-selected="false">IT, AI &amp; Security</button>
-      </div>
+      <button type="button" class="btn" onclick="location.reload()">Lock portal</button>
       <div class="meta" id="meta-info">Loading…</div>
     </div>
+      <div class="track-slider" role="tablist" aria-label="Tender category">
+        <button type="button" role="tab" class="slider-btn active" data-track="canteen" aria-selected="true">Canteen &amp; Hospitality</button>
+        <button type="button" role="tab" class="slider-btn" data-track="it" aria-selected="false">IT, AI &amp; Security</button>
+        <button type="button" role="tab" class="slider-btn" data-track="training" aria-selected="false">AI Training</button>
+        <button type="button" role="tab" class="slider-btn" data-track="workshops" aria-selected="false">Government Workshops</button>
+        <button type="button" role="tab" class="slider-btn" data-track="surveys" aria-selected="false">Surveys</button>
+      </div>
   </header>
 
   <section class="filters" aria-label="Filter tenders">

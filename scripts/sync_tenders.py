@@ -18,7 +18,7 @@ from pathlib import Path
 
 from kppp import KPPP_HOST, fetch_live
 from extract_docs import prune_orphan_docs, safe_doc_stem
-from filter_tenders import IT_TYPES, classify_tender
+from filter_tenders import TRACK_BY_TYPE, classify_tender
 
 TRACK_LIMIT = 250
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -63,14 +63,14 @@ def normalize_record(raw: dict, facility: str, now_iso: str) -> dict:
 
 
 def newest_per_track(records):
-    """Keep the newest active records independently for each portal tab (ADR-0006)."""
+    """Keep the newest active records independently for each portal tab (ADR-0008)."""
     def recency(record):
         seen = record.get("first_seen_at") or ""
         return record.get("published_date") or seen[:10], seen, record["tender_id"]
 
     tracks = defaultdict(list)
     for record in records:
-        track = "it" if record["facility_type"] in IT_TYPES else "hospitality"
+        track = TRACK_BY_TYPE[record["facility_type"]]
         tracks[track].append(record)
     return [item for group in tracks.values()
             for item in sorted(group, key=recency, reverse=True)[:TRACK_LIMIT]]
@@ -81,7 +81,11 @@ def merge_and_prune(existing: list[dict], incoming: list[dict], ref_date: str, n
     for item in existing:
         tid = item.get("tender_id")
         if tid and not is_expired(item.get("bid_submission_end_date", ""), ref_date):
-            by_id[tid] = item
+            facility = item["facility_type"]
+            if item.get("title") and item.get("category"):
+                facility = classify_tender(dict(item, scope=item.get("nit_highlights", "")))
+            if facility:
+                by_id[tid] = dict(item, facility_type=facility)
 
     for raw in incoming:
         facility = classify_tender(raw)

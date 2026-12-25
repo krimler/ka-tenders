@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KA Tenders · Sign in</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f1f5f9;color:#132441;font:16px/1.5 system-ui}
+main{width:min(92vw,410px);padding:36px;background:white;border:1px solid #dce4f0;border-radius:20px;box-shadow:0 14px 44px #1434680d}
+svg{background:#e9f1ff;border-radius:14px;padding:12px}
+h1{font-size:26px;letter-spacing:-.8px;margin:15px 0 4px}
+p{margin:0 0 24px;color:#536682;font-size:15px}
+label{font-size:14px;font-weight:600}
+button,input{width:100%;padding:12px 14px;border:1px solid #bac8dc;border-radius:9px;font:inherit;margin-top:7px}
+button{margin-top:16px;background:#114fc9;color:white;cursor:pointer;font-weight:600;border:0}
+button:disabled{opacity:.65}
+#status{color:#a43229;font-size:14px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<main>
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#114fc9" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>
+<h1>Karnataka Tenders</h1>
+<p>Enter your shared password to view tenders.</p>
+<form>
+<label for="password">Password</label>
+<input required type="password" id="password" autocomplete="current-password">
+<button>Unlock portal</button>
+<p id="status" role="alert"></p>
+</form>
+</main>
+<script type="module">
+import {unlock} from "./lock.mjs";
+const form = document.querySelector("form");
+const input = document.querySelector("input");
+const button = document.querySelector("button");
+const status = document.querySelector("#status");
+form.onsubmit = async event => {
+  event.preventDefault();
+  button.disabled = true;
+  button.textContent = "Unlocking…";
+  status.textContent = "";
+  try {
+    const res = await fetch("portal.bin", {cache:"no-store"});
+    if (!res.ok) throw Error();
+    const portal = await unlock(new Uint8Array(await res.arrayBuffer()), input.value);
+    input.value = "";
+    window.portalData = portal.files;
+    document.open();
+    document.write(portal.html);
+    document.close();
+  } catch (error) {
+    status.textContent = error.name === "OperationError" ? "Unable to unlock. Check your password." : "Unable to load the portal. Try again.";
+    button.disabled = false;
+    button.textContent = "Unlock portal";
+    input.select();
+  }
+};
+</script>
+</body>
+</html>

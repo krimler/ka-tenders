@@ -90,6 +90,34 @@ SOFT_EXCLUDE_RE = re.compile(
 )
 
 
+SPECIAL_TRACKS = {"AI Training": "training", "Government Workshops": "workshops", "Surveys": "surveys"}
+TRACK_BY_TYPE = {label: "it" if label in IT_TYPES else "canteen" for label, _, _ in TYPE_PATTERNS}
+TRACK_BY_TYPE.update(SPECIAL_TRACKS)
+
+TRAINING = re.compile(
+    r"\b(training|workshops?|capacity[- ]building|skill development|upskilling|faculty development|"
+    r"awareness programmes?|boot ?camps?|hands.on courses?)\b|ತರಬೇತಿ|ಕಾರ್ಯಾಗಾರ", re.I)
+AI_TOPIC = re.compile(r"\b(ai|ml|gen[- ]?ai|artificial intelligence|machine learning|llms?|"
+                      r"prompt engineering|generative ai)\b|ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ", re.I)
+SURVEY = re.compile(r"\b(surveys?|surveying|census|enumeration|household data collection)\b|ಸಮೀಕ್ಷೆ", re.I)
+UNRELATED = re.compile(
+    r"\b(man ?power|staffing|security guards?|supply|renovation|construction|repairs?|maintenance|"
+    r"training institute|training cent(?:re|er)|model training|training (?:of )?(?:an? )?(?:ai |ml )?models?|"
+    r"(?:near|at|division(?:al)?|central|mechanical|railway|vehicle) (?:the )?workshop|survey (?:no|number))\b", re.I)
+
+
+def special_track(title, text):
+    if UNRELATED.search(text) or SOFT_EXCLUDE_RE.search(text):
+        return None
+    if TRAINING.search(text) and AI_TOPIC.search(text):
+        return "AI Training"
+    if SURVEY.search(title) or SURVEY.search(text) and not TRAINING.search(title):
+        return "Surveys"
+    if TRAINING.search(text):
+        return "Government Workshops"
+    return None
+
+
 def classify_tender(tender: dict) -> str | None:
     """Return tender type if eligible under ADR-0001 or ADR-0005, else None."""
     category = str(tender.get("category", "")).strip().upper()
@@ -99,6 +127,11 @@ def classify_tender(tender: dict) -> str | None:
     text = f"{tender.get('title', '')} {tender.get('scope', '')}".strip()
     if not text or HARD_EXCLUDE_RE.search(text):
         return None
+
+    if category == "SERVICES":
+        special = special_track(tender.get("title") or "", text)
+        if special:
+            return special
 
     matched_type = None
     for label, pattern, cats in TYPE_PATTERNS:
