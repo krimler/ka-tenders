@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karnataka Tenders — Canteen &amp; IT (KPPP)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Karnataka KPPP Services Portal</h1>
+      <p class="subtitle" id="track-subtitle">Active KPPP tenders for running canteens, cafés, messes, and hotels — excluding supplies &amp; civil works.</p>
+    </div>
+    <div class="topbar-right">
+      <div class="track-slider" role="tablist" aria-label="Tender category">
+        <div class="slider-thumb" id="slider-thumb" aria-hidden="true"></div>
+        <button type="button" role="tab" class="slider-btn active" data-track="canteen" aria-selected="true">Canteen &amp; Hospitality</button>
+        <button type="button" role="tab" class="slider-btn" data-track="it" aria-selected="false">IT, AI &amp; Security</button>
+      </div>
+      <div class="meta" id="meta-info">Loading…</div>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="Filter tenders">
+    <input id="search" type="search" placeholder="Search title, department, eligibility, NIT notes…" />
+    <select id="facility">
+      <option value="">All Types</option>
+    </select>
+    <select id="district">
+      <option value="">All Districts</option>
+    </select>
+    <select id="closing">
+      <option value="">Any Closing Date</option>
+      <option value="7">Closing in ≤ 7 days</option>
+      <option value="14">Closing in ≤ 14 days</option>
+      <option value="30">Closing in ≤ 30 days</option>
+    </select>
+    <input id="max-emd" type="number" min="0" step="10000" placeholder="Max EMD (₹)" />
+  </section>
+
+  <main class="layout">
+    <section class="list-pane">
+      <div class="count-bar" id="result-count"></div>
+      <div id="tender-list" class="tender-list"></div>
+    </section>
+
+    <aside class="detail-pane" id="detail-pane">
+      <p class="empty-hint">Select a tender to inspect bidding requirements, attached documents, dates, and copy a structured brief for deeper Q&amp;A.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

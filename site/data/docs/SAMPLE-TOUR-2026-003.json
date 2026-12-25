@@ -1,0 +1,19 @@
+{
+  "tender_id": "SAMPLE-TOUR-2026-003",
+  "documents": [
+    {
+      "name": "RFP_Hampi_GuestHouse_OM_2026.pdf",
+      "doc_type": "NIT",
+      "size_kb": 2450,
+      "download_url": "https://kppp.karnataka.gov.in",
+      "extracted_text": "Request for Proposal for Operation and Management (O&M) of the 18-room Tourist Guest House and 60-seat Restaurant Complex at Hampi, Vijayanagara district. Concession term: 5 years. Commercial model: Fixed annual concession fee plus 8% revenue share on gross room and restaurant billing. Minimum average annual turnover: Rs. 50 lakh over the last 3 FYs. EMD: Rs. 1,50,000. Performance Security: Rs. 5,00,000 via eBG."
+    },
+    {
+      "name": "Corrigendum_1_PreBid_Extension.pdf",
+      "doc_type": "Corrigendum",
+      "size_kb": 145,
+      "download_url": "https://kppp.karnataka.gov.in",
+      "extracted_text": "Corrigendum 1: Pre-bid meeting rescheduled to 2027-01-04 at 11:30 AM at KSTDC Head Office, Bengaluru. Mandatory site visit certificate may be obtained from the Hampi Unit Manager up to 2027-01-10."
+    }
+  ]
+}

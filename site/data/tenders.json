@@ -1,0 +1,210 @@
+{
+  "source": "kppp.karnataka.gov.in",
+  "source_mode": "sample",
+  "updated_at": "2026-12-25T18:48:03+05:30",
+  "active_count": 5,
+  "tenders": [
+    {
+      "tender_id": "SAMPLE-HFW-2026-001",
+      "title": "Running and Management of Patient & Staff Canteen at District General Hospital, Mysuru",
+      "department": "Health and Family Welfare Department",
+      "district": "Mysuru",
+      "category": "SERVICES",
+      "facility_type": "Canteen",
+      "commercial_model": "Monthly license fee + fixed subsidized menu rate card",
+      "estimated_value_inr": 2400000,
+      "emd_inr": 60000,
+      "tender_fee_inr": 1000,
+      "published_date": "2026-12-18",
+      "pre_bid_date": "2026-12-30",
+      "bid_submission_end_date": "2027-01-08",
+      "eligibility": [
+        "Valid FSSAI State/Central License",
+        "Minimum 3 years institutional canteen or hospital catering experience",
+        "EPF, ESIC, and Karnataka GST registration",
+        "Minimum average annual turnover of Rs. 20 lakh in last 3 FYs"
+      ],
+      "nit_highlights": "2-year operating contract extendable by 1 year. 24x7 tea/snacks counter plus breakfast, lunch, and dinner. Electricity and water billed on sub-meter. Mandatory site inspection before pre-bid.",
+      "attachments": [
+        {
+          "name": "NIT_Hospital_Canteen_Mysuru_2026.pdf",
+          "doc_type": "NIT",
+          "size_kb": 420,
+          "download_url": "https://kppp.karnataka.gov.in"
+        },
+        {
+          "name": "Tender_Document_Terms_and_Eligibility.pdf",
+          "doc_type": "Tender Doc",
+          "size_kb": 1850,
+          "download_url": "https://kppp.karnataka.gov.in"
+        },
+        {
+          "name": "Annexure_B_Approved_Menu_Rate_Card.pdf",
+          "doc_type": "Menu / BoQ",
+          "size_kb": 210,
+          "download_url": "https://kppp.karnataka.gov.in"
+        }
+      ],
+      "docs_file": "data/docs/SAMPLE-HFW-2026-001.json",
+      "portal_url": "https://kppp.karnataka.gov.in",
+      "first_seen_at": "2026-12-25T18:25:00+05:30",
+      "last_updated_at": "2026-12-25T18:38:00+05:30"
+    },
+    {
+      "tender_id": "SAMPLE-KSRTC-2026-002",
+      "title": "Licensing and Operation of Café & Refreshment Stall at Central Bus Terminal, Bengaluru",
+      "department": "Karnataka State Road Transport Corporation (KSRTC)",
+      "district": "Bengaluru Urban",
+      "category": "AUCTION",
+      "facility_type": "Café / Stall",
+      "commercial_model": "Highest monthly license fee (H1) with 5% annual escalation",
+      "estimated_value_inr": 1800000,
+      "emd_inr": 50000,
+      "tender_fee_inr": 500,
+      "published_date": "2026-12-20",
+      "pre_bid_date": "2027-01-02",
+      "bid_submission_end_date": "2027-01-12",
+      "eligibility": [
+        "Valid FSSAI License",
+        "Minimum 2 years café, bakery, or refreshment stall operation",
+        "No prior blacklisting by any Karnataka PSU or transport corporation"
+      ],
+      "nit_highlights": "3-year license period for 450 sq. ft. concourse kiosk. 6-month security deposit payable upon award. Digital payments (UPI) mandatory.",
+      "attachments": [
+        {
+          "name": "KSRTC_Auction_Notice_Cafe_Stall.pdf",
+          "doc_type": "NIT",
+          "size_kb": 310,
+          "download_url": "https://kppp.karnataka.gov.in"
+        },
+        {
+          "name": "Concourse_Stall_License_Agreement_Draft.pdf",
+          "doc_type": "Tender Doc",
+          "size_kb": 980,
+          "download_url": "https://kppp.karnataka.gov.in"
+        }
+      ],
+      "docs_file": "data/docs/SAMPLE-KSRTC-2026-002.json",
+      "portal_url": "https://kppp.karnataka.gov.in",
+      "first_seen_at": "2026-12-25T18:25:00+05:30",
+      "last_updated_at": "2026-12-25T18:38:00+05:30"
+    },
+    {
+      "tender_id": "SAMPLE-KSDC-2026-005",
+      "title": "CERT-In Empanelled Application Security Audit, VAPT & AI Model Red-Teaming for State Portals",
+      "department": "Karnataka State Data Centre (KSDC) / CeG",
+      "district": "Bengaluru Urban",
+      "category": "SERVICES",
+      "facility_type": "Software & AI Security",
+      "commercial_model": "L1 Fixed Fee per Portal Audit + Retest & Safe-to-Host Certification",
+      "estimated_value_inr": 3500000,
+      "emd_inr": 75000,
+      "tender_fee_inr": 1500,
+      "published_date": "2026-12-22",
+      "pre_bid_date": "2027-01-05",
+      "bid_submission_end_date": "2027-01-16",
+      "eligibility": [
+        "Active CERT-In empanelment for information security auditing",
+        "ISO 27001 certification and minimum 3 years VAPT / appsec audit experience",
+        "Completed at least 5 government web/API security audits"
+      ],
+      "nit_highlights": "Covers 15 portals over 12 months including OWASP Top 10, OWASP LLM Top 10 prompt-injection red-teaming, source code review, and Safe-to-Host certification.",
+      "attachments": [
+        {
+          "name": "RFP_KSDC_VAPT_and_AI_Security_Audit.pdf",
+          "doc_type": "NIT",
+          "size_kb": 780,
+          "download_url": "https://kppp.karnataka.gov.in"
+        },
+        {
+          "name": "Security_Audit_Deliverables_Checklist.pdf",
+          "doc_type": "Tender Doc",
+          "size_kb": 410,
+          "download_url": "https://kppp.karnataka.gov.in"
+        }
+      ],
+      "docs_file": "data/docs/SAMPLE-KSDC-2026-005.json",
+      "portal_url": "https://kppp.karnataka.gov.in",
+      "first_seen_at": "2026-12-25T18:47:00+05:30",
+      "last_updated_at": "2026-12-25T18:47:00+05:30"
+    },
+    {
+      "tender_id": "SAMPLE-TOUR-2026-003",
+      "title": "Operation and Management of Tourist Guest House & Restaurant Complex, Hampi",
+      "department": "Department of Tourism / KSTDC",
+      "district": "Vijayanagara",
+      "category": "SERVICES",
+      "facility_type": "Hotel / Guest House",
+      "commercial_model": "Annual concession fee + revenue share on room and restaurant billing",
+      "estimated_value_inr": 6500000,
+      "emd_inr": 150000,
+      "tender_fee_inr": 2500,
+      "published_date": "2026-12-15",
+      "pre_bid_date": "2027-01-04",
+      "bid_submission_end_date": "2027-01-18",
+      "eligibility": [
+        "Minimum 5 years hotel, resort, or guest house operations experience",
+        "Valid FSSAI License and hospitality trade license",
+        "Average annual turnover of Rs. 50 lakh over the last 3 financial years"
+      ],
+      "nit_highlights": "5-year O&M concession covering 18 rooms and a 60-seat dining hall. Operator responsible for housekeeping, F&B service, and minor upkeep.",
+      "attachments": [
+        {
+          "name": "RFP_Hampi_GuestHouse_OM_2026.pdf",
+          "doc_type": "NIT",
+          "size_kb": 2450,
+          "download_url": "https://kppp.karnataka.gov.in"
+        },
+        {
+          "name": "Corrigendum_1_PreBid_Extension.pdf",
+          "doc_type": "Corrigendum",
+          "size_kb": 145,
+          "download_url": "https://kppp.karnataka.gov.in"
+        }
+      ],
+      "docs_file": "data/docs/SAMPLE-TOUR-2026-003.json",
+      "portal_url": "https://kppp.karnataka.gov.in",
+      "first_seen_at": "2026-12-25T18:25:00+05:30",
+      "last_updated_at": "2026-12-25T18:38:00+05:30"
+    },
+    {
+      "tender_id": "SAMPLE-EGOV-2026-004",
+      "title": "Design, Development & O&M of Kannada-English Generative AI Citizen Helpdesk & e-Governance Portal",
+      "department": "Department of e-Governance (CeG)",
+      "district": "Bengaluru Urban",
+      "category": "SERVICES",
+      "facility_type": "Software & AI Build",
+      "commercial_model": "QCBS (70% Technical / 30% Financial) — Milestone Build + Quarterly O&M",
+      "estimated_value_inr": 12000000,
+      "emd_inr": 200000,
+      "tender_fee_inr": 5000,
+      "published_date": "2026-12-21",
+      "pre_bid_date": "2027-01-03",
+      "bid_submission_end_date": "2027-01-20",
+      "eligibility": [
+        "CMMI Level 3 or ISO 9001 / ISO 27001 certified software firm",
+        "At least 2 completed AI/NLP or e-Governance portal implementations for Indian government agencies",
+        "Average annual turnover of Rs. 3 Crore in last 3 FYs"
+      ],
+      "nit_highlights": "6-month build + 24-month O&M. Hosted on KSDC or MeitY-empanelled cloud with data residency in India. Mandatory CERT-In Safe-to-Host clearance before Go-Live.",
+      "attachments": [
+        {
+          "name": "RFP_Kannada_AI_Citizen_Helpdesk_2026.pdf",
+          "doc_type": "NIT",
+          "size_kb": 1620,
+          "download_url": "https://kppp.karnataka.gov.in"
+        },
+        {
+          "name": "Technical_Scope_and_SLA_Schedule.pdf",
+          "doc_type": "Tender Doc",
+          "size_kb": 940,
+          "download_url": "https://kppp.karnataka.gov.in"
+        }
+      ],
+      "docs_file": "data/docs/SAMPLE-EGOV-2026-004.json",
+      "portal_url": "https://kppp.karnataka.gov.in",
+      "first_seen_at": "2026-12-25T18:47:00+05:30",
+      "last_updated_at": "2026-12-25T18:47:00+05:30"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tender_id": "SAMPLE-KSRTC-2026-002",
+  "documents": [
+    {
+      "name": "KSRTC_Auction_Notice_Cafe_Stall.pdf",
+      "doc_type": "NIT",
+      "size_kb": 310,
+      "download_url": "https://kppp.karnataka.gov.in",
+      "extracted_text": "E-Auction notice for licensing and operation of a 450 sq. ft. Café and Refreshment Stall at Central Bus Terminal Concourse, Bengaluru. Selection basis: Highest monthly license fee (H1) over the base upset price of Rs. 50,000/month. EMD: Rs. 50,000. License tenure: 3 years with 5% annual escalation."
+    },
+    {
+      "name": "Concourse_Stall_License_Agreement_Draft.pdf",
+      "doc_type": "Tender Doc",
+      "size_kb": 980,
+      "download_url": "https://kppp.karnataka.gov.in",
+      "extracted_text": "Successful licensee must deposit an interest-free Security Deposit equal to 6 months of accepted license fee within 15 days of LOA. Mandatory compliance: FSSAI license, displayed price list, digital UPI payments, and single-use plastic ban. Sale of tobacco or alcohol is strictly prohibited. Electricity supplied at commercial tariff via sub-meter."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+"""Services-only filter and classifier for Karnataka KPPP tenders (ADR-0001, ADR-0005)."""
+
+from __future__ import annotations
+
+import re
+
+ALLOWED_CATEGORIES = {"SERVICES", "AUCTION"}
+
+TYPE_PATTERNS: list[tuple[str, re.Pattern[str], set[str]]] = [
+    # Software, AI & Security Services (ADR-0005) — SERVICES only
+    (
+        "Software & AI Security",
+        re.compile(
+            r"\b(cyber\s*security|vapt|penetration\s+test(?:ing)?|vulnerability\s+assessment|cert-?in|"
+            r"security\s+audit|application\s+security|appsec|ai\s+security|red\s*team(?:ing)?|soc\s+services?|siem|infosec)\b",
+            re.I,
+        ),
+        {"SERVICES"},
+    ),
+    (
+        "AI & IT Consulting",
+        re.compile(
+            r"\b((?:ai|ml|it|software|digital|cloud|cyber)\s+(?:consulting|consultancy|advisory|dpr|pmu|assessment|roadmap)|"
+            r"(?:consulting|consultancy|advisory)\s+(?:services?\s+)?(?:for|in|on)\s+(?:ai|ml|software|e-?governance|digital|it))\b",
+            re.I,
+        ),
+        {"SERVICES"},
+    ),
+    (
+        "Software & AI Build",
+        re.compile(
+            r"\b(artificial\s+intelligence|machine\s+learning|generative\s+ai|gen\s*ai|llm|chatbot|nlp|computer\s+vision|"
+            r"ai\s+(?:platform|model|solution|system|service|services|portal|tool|engine|helpdesk)|"
+            r"software\s+(?:development|design|building|engineering|application|portal|solution|system|services)|"
+            r"(?:web|mobile)\s+(?:app|application|portal)\s+(?:development|design|building)|e-?governance\s+(?:portal|application|software))\b",
+            re.I,
+        ),
+        {"SERVICES"},
+    ),
+    # Hospitality Operations & Leasing (ADR-0001) — SERVICES or AUCTION
+    (
+        "Hotel / Guest House",
+        re.compile(r"\b(hotel|guest\s*house|circuit\s*house|rest\s*house|tourist\s*lodge|lodge|resort|boarding)\b", re.I),
+        ALLOWED_CATEGORIES,
+    ),
+    (
+        "Café / Stall",
+        re.compile(r"\b(caf[eé]|cafeteria|coffee|tea\s*stall|refreshment|food\s*court|kiosk|snacks?\s*counter|pantry)\b", re.I),
+        ALLOWED_CATEGORIES,
+    ),
+    (
+        "Canteen",
+        re.compile(r"\b(canteen)\b", re.I),
+        ALLOWED_CATEGORIES,
+    ),
+    (
+        "Mess / Catering",
+        re.compile(r"\b(mess|catering|dietary|kitchen\s*operation|food\s*service)\b", re.I),
+        ALLOWED_CATEGORIES,
+    ),
+]
+
+SERVICE_VERB_RE = re.compile(
+    r"\b(running|operating|operation|operations|operate|management|managing|manage|leasing|lease|licen[cs]e|licen[cs]ing|"
+    r"outsourcing|allotment|allotting|conducting|development|developing|building|design|implementation|deployment|"
+    r"consulting|consultancy|advisory|audit|auditing|vapt|penetration\s+test(?:ing)?|assessment)\b",
+    re.I,
+)
+
+# Always excluded even if paired with an IT/service verb (hardware & networking).
+HARD_EXCLUDE_RE = re.compile(
+    r"\b(hardware|networking|network\s+infrastructure|lan|wan|wi-?fi|fiber\s+optic|fibre\s+optic|"
+    r"structured\s+cabling|cabling|leased\s+line|bandwidth|servers?|racks?|laptops?|desktops?|"
+    r"printers?|scanners?|toners?|cartridges?|cctv|ups|cables?|routers?|switches?)\b",
+    re.I,
+)
+
+# Goods/civil-works phrasing excluded unless paired with an explicit operations/service verb.
+SOFT_EXCLUDE_RE = re.compile(
+    r"\b(supply\s+of|purchase\s+of|procurement\s+of|installation\s+of|repair\s+of|construction\s+of|renovation\s+of|painting\s+of|"
+    r"utensils?|equipment|furniture|groceries|provisions|ration|linens?|cylinders?|refrigerators?|disposables?|cutlery|crockery|"
+    r"chimney|shed|compound\s+wall|roofing)\b",
+    re.I,
+)
+
+
+def classify_tender(tender: dict) -> str | None:
+    """Return tender type if eligible under ADR-0001 or ADR-0005, else None."""
+    category = str(tender.get("category", "")).strip().upper()
+    if category not in ALLOWED_CATEGORIES:
+        return None
+
+    text = f"{tender.get('title', '')} {tender.get('scope', '')}".strip()
+    if not text or HARD_EXCLUDE_RE.search(text):
+        return None
+
+    matched_type = None
+    for label, pattern, cats in TYPE_PATTERNS:
+        if category in cats and pattern.search(text):
+            matched_type = label
+            break
+
+    if not matched_type:
+        return None
+
+    if SOFT_EXCLUDE_RE.search(text) and not SERVICE_VERB_RE.search(text):
+        return None
+
+    return matched_type
