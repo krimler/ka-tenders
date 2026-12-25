@@ -31,7 +31,7 @@ IT_PATTERNS = [
         re.compile(
             r"\b(artificial\s+intelligence|machine\s+learning|generative\s+ai|gen\s*ai|llm|chatbot|nlp|computer\s+vision|"
             r"ai\s+(?:platform|model|solution|system|service|services|portal|tool|engine|helpdesk)|"
-            r"software\s+(?:development|design|building|engineering|application|portal|solution|system|services)|"
+            r"management software|software\s+(?:management system|development|design|building|engineering|application|portal|solution|system|services)|"
             r"(?:web|mobile)\s+(?:app|application|portal)\s+(?:development|design|building)|e-?governance\s+(?:portal|application|software))\b",
             re.I,
         ),
@@ -74,6 +74,8 @@ SERVICE_VERB_RE = re.compile(
 # Always excluded even if paired with an IT/service verb (hardware & networking).
 HARD_EXCLUDE_RE = re.compile(
     r"\b(hardware|networking|network\s+infrastructure|lan|wan|wi-?fi|fiber\s+optic|fibre\s+optic|"
+    r"parking fees?|air tickets?|study tours?|sewage treatment|annual salaries|annual maintenance of|development of (a )?resort|design,? build,? finance|"
+    r"construction of|renovation of|supply of|purchase of|supply and implementation|"
     r"structured\s+cabling|cabling|leased\s+line|bandwidth|servers?|racks?|laptops?|desktops?|"
     r"printers?|scanners?|toners?|cartridges?|cctv|ups|cables?|routers?|switches?)\b",
     re.I,

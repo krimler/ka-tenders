@@ -33,10 +33,10 @@ def pages(auction):
     first_ids = set()
     for page in range(100):
         if auction:
-            path = f"search/auction-search?page={page}&pageSize=50&size=50"
+            path = f"search/auction-search?page={page}&pageSize=500&size=500"
             payload = {"auctionStatus": "PUBLISHED"}
         else:
-            path = f"services/search-eproc-tenders?page={page}&size=50&order-by-tender-publish=true"
+            path = f"services/search-eproc-tenders?page={page}&size=1500&order-by-tender-publish=true"
             payload = {"category": "SERVICES", "status": "PUBLISHED"}
         rows, total = request(path, payload)
         if not isinstance(rows, list):

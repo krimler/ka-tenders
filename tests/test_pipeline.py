@@ -31,6 +31,9 @@ class TestOperationsFilter(unittest.TestCase):
 
     def test_excludes_goods_supplies_and_civil_works(self) -> None:
         rejected = [
+            {"category": "SERVICES", "title": "Parking fees opposite a hotel"},
+            {"category": "SERVICES", "title": "Supply of groceries for running a canteen"},
+            {"category": "SERVICES", "title": "Booking of air tickets and hotel rooms"},
             {"category": "GOODS", "title": "Supply of stainless steel utensils for Government Canteen"},
             {"category": "SERVICES", "title": "Purchase of kitchen equipment and refrigerators for Hospital Canteen"},
             {"category": "SERVICES", "title": "Supply of groceries and raw provisions to Hostel Mess"},
