@@ -94,6 +94,44 @@ class TestUpsertAndPrune(unittest.TestCase):
         self.assertEqual(act["first_seen_at"], "2026-12-10T06:00:00+05:30")
         self.assertEqual(act["bid_submission_end_date"], "2027-01-15")
 
+    def test_newest_250_per_track_across_facilities(self) -> None:
+        incoming = [
+            {"tender_id": f"{track}-{i:03}", "title": title, "category": category,
+             "published_date": "2026-12-20", "bid_submission_end_date": "2027-01-10"}
+            for track, title, category in [
+                ("IT", "Software development", "SERVICES"),
+                ("H", "Running a canteen", "SERVICES"),
+            ]
+            for i in range(250)
+        ]
+        existing = merge_and_prune([], incoming, "2026-12-25", "2026-12-21T09:00:00+05:30")
+        additions = [
+            dict(incoming[0], tender_id="audit", title="VAPT audit", published_date="2026-12-24"),
+            dict(incoming[-1], tender_id="lease", title="Lease of cafe", category="AUCTION",
+                 published_date="2026-12-24"),
+            dict(incoming[0], tender_id="old", published_date="2026-12-01"),
+            dict(incoming[0], tender_id="expired", published_date="2026-12-23",
+                 bid_submission_end_date="2026-12-24"),
+        ]
+        now = "2026-12-25T09:00:00+05:30"
+        result = merge_and_prune(existing, additions, "2026-12-25", now)
+        expected = {row["tender_id"] for row in incoming} - {"IT-000", "H-000"}
+        self.assertEqual({row["tender_id"] for row in result}, expected | {"audit", "lease"})
+        self.assertEqual(len(result), 500)
+        it_only = [r for r in existing if r["tender_id"].startswith("IT-")]
+        partial = merge_and_prune(it_only, additions, "2026-12-25", now)
+        self.assertEqual(len(partial), 251)
+
+    def test_prune_only_uses_first_seen_when_publication_missing(self) -> None:
+        records = [
+            {"tender_id": str(i), "facility_type": "AI & IT Consulting",
+             "first_seen_at": "2026-12-21" if i else "2026-12-01",
+             "bid_submission_end_date": "2027-01-10"}
+            for i in range(251)
+        ]
+        result = merge_and_prune(records, [], "2026-12-25", "2026-12-25")
+        self.assertEqual({r["tender_id"] for r in result}, {str(i) for i in range(1, 251)})
+
     def test_cascade_deletes_expired_tender_doc_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             docs_dir = Path(tmp) / "docs"

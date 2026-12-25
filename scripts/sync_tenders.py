@@ -3,27 +3,25 @@
 
 Usage:
     python3 scripts/sync_tenders.py --input path/to/raw.json
-    python3 scripts/sync_tenders.py --live [--insecure]
+    python3 scripts/sync_tenders.py --live
     python3 scripts/sync_tenders.py --prune-only
 """
 
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import json
-import ssl
 import sys
-import urllib.error
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from kppp import KPPP_HOST, fetch_live
 from extract_docs import prune_orphan_docs, safe_doc_stem
-from filter_tenders import classify_tender
+from filter_tenders import IT_TYPES, classify_tender
 
+TRACK_LIMIT = 250
 IST = timezone(timedelta(hours=5, minutes=30))
-KPPP_HOST = "https://kppp.karnataka.gov.in"
-KPPP_API_PATH = "/supplier-registration-service/v1/api/portal-service"
 DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "site" / "data" / "tenders.json"
 
 
@@ -35,26 +33,6 @@ def is_expired(closing_date: str, ref_date: str) -> bool:
     if not closing_date:
         return False
     return closing_date[:10] < ref_date
-
-
-def fetch_kppp_page(endpoint: str, payload: dict, insecure: bool = False) -> list[dict]:
-    ctx = ssl._create_unverified_context() if insecure else ssl.create_default_context()
-    url = f"{KPPP_HOST}{KPPP_API_PATH}/{endpoint}"
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "User-Agent": "Mozilla/5.0 (compatible; Karnataka-Hospitality-Tenders/0.1)",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "Origin": KPPP_HOST,
-            "Referer": f"{KPPP_HOST}/",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, context=ctx, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        return data if isinstance(data, list) else data.get("content", [])
 
 
 def normalize_record(raw: dict, facility: str, now_iso: str) -> dict:
@@ -77,11 +55,25 @@ def normalize_record(raw: dict, facility: str, now_iso: str) -> dict:
         "eligibility": raw.get("eligibility") or [],
         "nit_highlights": str(raw.get("nit_highlights") or raw.get("scope") or "").strip(),
         "attachments": raw.get("attachments") or [],
-        "docs_file": raw.get("docs_file") or f"data/docs/{safe_doc_stem(tender_id)}.json",
+        "docs_file": raw.get("docs_file", f"data/docs/{safe_doc_stem(tender_id)}.json"),
         "portal_url": str(raw.get("portal_url") or KPPP_HOST),
         "first_seen_at": raw.get("first_seen_at") or now_iso,
         "last_updated_at": now_iso,
     }
+
+
+def newest_per_track(records):
+    """Keep the newest active records independently for each portal tab (ADR-0006)."""
+    def recency(record):
+        seen = record.get("first_seen_at") or ""
+        return record.get("published_date") or seen[:10], seen, record["tender_id"]
+
+    tracks = defaultdict(list)
+    for record in records:
+        track = "it" if record["facility_type"] in IT_TYPES else "hospitality"
+        tracks[track].append(record)
+    return [item for group in tracks.values()
+            for item in sorted(group, key=recency, reverse=True)[:TRACK_LIMIT]]
 
 
 def merge_and_prune(existing: list[dict], incoming: list[dict], ref_date: str, now_iso: str) -> list[dict]:
@@ -96,13 +88,18 @@ def merge_and_prune(existing: list[dict], incoming: list[dict], ref_date: str, n
         if not facility:
             continue
         rec = normalize_record(raw, facility, now_iso)
-        if not rec["tender_id"] or is_expired(rec["bid_submission_end_date"], ref_date):
+        if is_expired(rec["bid_submission_end_date"], ref_date):
+            by_id.pop(rec["tender_id"], None)
+            continue
+        if not rec["tender_id"]:
             continue
         if rec["tender_id"] in by_id:
-            rec["first_seen_at"] = by_id[rec["tender_id"]].get("first_seen_at", now_iso)
+            previous = by_id[rec["tender_id"]]
+            rec["first_seen_at"] = previous.get("first_seen_at", now_iso)
+            rec["published_date"] = rec["published_date"] or previous.get("published_date", "")
         by_id[rec["tender_id"]] = rec
 
-    return sorted(by_id.values(), key=lambda r: (r["bid_submission_end_date"] or "9999-12-31", r["tender_id"]))
+    return sorted(newest_per_track(by_id.values()), key=lambda r: (r["bid_submission_end_date"] or "9999-12-31", r["tender_id"]))
 
 
 def load_store(path: Path) -> dict:
@@ -121,7 +118,6 @@ def main() -> int:
     parser.add_argument("--input", type=Path, help="Optional JSON file of raw tenders to ingest.")
     parser.add_argument("--live", action="store_true", help="Attempt live fetch from KPPP public API.")
     parser.add_argument("--prune-only", action="store_true", help="Only prune expired tenders.")
-    parser.add_argument("--insecure", action="store_true", help="Skip TLS verification for KPPP probe/sync.")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output JSON store path.")
     args = parser.parse_args()
 
@@ -133,21 +129,10 @@ def main() -> int:
         incoming = json.loads(args.input.read_text(encoding="utf-8"))
         source_mode = "file"
     elif args.live and not args.prune_only:
-        try:
-            services = fetch_kppp_page(
-                "services/search-eproc-tenders?page=0&size=50&order-by-tender-publish=true",
-                {"category": "SERVICES"},
-                insecure=args.insecure,
-            )
-            auctions = fetch_kppp_page(
-                "search/auction-search?page=0&pageSize=50",
-                {"auctionStatus": "PUBLISHED"},
-                insecure=args.insecure,
-            )
-            incoming = services + auctions
-            source_mode = "live"
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-            print(f"WARN: Live KPPP fetch unavailable ({exc}); keeping active records and pruning expired only.", file=sys.stderr)
+        incoming, store["feeds"] = fetch_live()
+        if source_mode == "sample":
+            store["tenders"] = []
+        source_mode = "live"
 
     now_iso = datetime.now(IST).isoformat(timespec="seconds")
     ref_date = today_ist()

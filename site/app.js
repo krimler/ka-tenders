@@ -216,7 +216,7 @@ function render() {
   document.getElementById("result-count").textContent = `Showing ${list.length} of ${trackTotal} active tenders`;
   const container = document.getElementById("tender-list");
   if (!list.length) {
-    container.innerHTML = `<p class="empty-hint">No matching active tenders in this track.</p>`;
+    container.innerHTML = `<p class="empty-hint">No matching listings in the current index. <a href="https://kppp.karnataka.gov.in/" target="_blank" rel="noopener">Check KPPP ↗</a></p>`;
     renderDetail(null);
     return;
   }
@@ -257,9 +257,11 @@ function render() {
 async function init() {
   const res = await fetch("data/tenders.json");
   const data = await res.json();
-  state.tenders = data.tenders || [];
+  const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+  state.tenders = (data.tenders || []).filter(t => t.bid_submission_end_date >= today);
+  const feeds = Object.entries(data.feeds || {}).map(([name, status]) => name + " " + status).join(" · ");
   const badge = data.source_mode === "sample" ? `<span class="badge-sample">Sample Data</span>` : "";
-  document.getElementById("meta-info").innerHTML = `Updated: ${esc(data.updated_at || "n/a")}${badge}`;
+  document.getElementById("meta-info").innerHTML = `Last check ${esc(data.updated_at?.slice(0,16).replace("T", " ") || "n/a")} IST${badge}<br>${esc(feeds)}`;
 
   document.querySelectorAll(".slider-btn").forEach((btn) =>
     btn.addEventListener("click", () => setTrack(btn.dataset.track))

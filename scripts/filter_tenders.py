@@ -6,7 +6,7 @@ import re
 
 ALLOWED_CATEGORIES = {"SERVICES", "AUCTION"}
 
-TYPE_PATTERNS: list[tuple[str, re.Pattern[str], set[str]]] = [
+IT_PATTERNS = [
     # Software, AI & Security Services (ADR-0005) — SERVICES only
     (
         "Software & AI Security",
@@ -37,6 +37,10 @@ TYPE_PATTERNS: list[tuple[str, re.Pattern[str], set[str]]] = [
         ),
         {"SERVICES"},
     ),
+]
+IT_TYPES = {label for label, _, _ in IT_PATTERNS}
+
+TYPE_PATTERNS = IT_PATTERNS + [
     # Hospitality Operations & Leasing (ADR-0001) — SERVICES or AUCTION
     (
         "Hotel / Guest House",

@@ -1,6 +1,6 @@
 # 0002: KPPP Data Ingestion and CAPTCHA Handling
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-25
 
 ## Context
@@ -9,15 +9,15 @@ KPPP (`kppp.karnataka.gov.in`) is an Angular + Spring Boot web application. Publ
 
 We want a scheduled GitHub Actions workflow (`sync-tenders.yml`) that periodically fetches new/updated tenders and prunes expired ones with minimal code and reliable maintenance.
 
-## Decision (Pending Spike)
+## Decision (Option A)
 
-Before writing the production ingestion job, run a minimal technical spike (`scripts/probe_kppp.py`) to inspect:
+We ran a minimal technical spike (`scripts/probe_kppp.py`) to inspect:
 
 1. Whether KPPP exposes public, un-captchad JSON search/detail endpoints or an open-data/OCDS feed.
 2. Whether tender detail pages and NIT document downloads are directly accessible by tender ID without an active CAPTCHA session.
 3. Rate limits, headers, and response formats.
 
-Based on spike results, this ADR will be updated to **Accepted** with one of these options:
+We selected Option A after verifying that the public Services request with status PUBLISHED returned 1,477 listings. Public auction summaries also returned JSON. See ADR-0007 for limits and fallback behavior.
 
 - **Option A (Preferred if available):** Direct HTTP requests from GitHub Actions to public KPPP JSON/open-data endpoints.
 - **Option B (If CAPTCHA blocks unattended CI):** Lightweight local sync CLI (human solves one session CAPTCHA on-demand or via scheduled local run) that writes `site/data/tenders.json` and pushes to GitHub, while GitHub Actions handles validation, expiry pruning, and GitHub Pages deployment.
@@ -39,4 +39,4 @@ Based on spike results, this ADR will be updated to **Accepted** with one of the
 ## Consequences
 
 - **Positive:** Structured JSON endpoints exist for both search and full tender details/files, avoiding brittle HTML scraping.
-- **Trade-offs / Risks:** Need one follow-up probe during normal IST working hours (when the search microservice is not returning 503) to confirm whether Option A works directly in GitHub Actions or requires a session cookie/CAPTCHA header (Option B).
+- **Trade-offs / Risks:** HTTP 503 responses still occur. Keep TLS verification enabled and report unavailable feeds.

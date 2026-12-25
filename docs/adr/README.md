@@ -5,7 +5,9 @@ This directory tracks all significant architectural, scope, and tooling decision
 | ID | Title | Status | Date |
 |----|-------|--------|------|
 | [0001](0001-domain-scope-and-filtering.md) | Domain Scope and Two-Stage Operations Filtering | Accepted | 2026-12-25 |
-| [0002](0002-kppp-ingestion-and-captcha-handling.md) | KPPP Data Ingestion and CAPTCHA Handling | Proposed | 2026-12-25 |
+| [0002](0002-kppp-ingestion-and-captcha-handling.md) | KPPP Data Ingestion and CAPTCHA Handling | Accepted | 2026-12-25 |
 | [0003](0003-storage-expiry-and-static-portal.md) | Zero-Server Storage, Expiry Pruning, and Static Portal | Accepted | 2026-12-25 |
 | [0004](0004-attached-documents-and-cascade-pruning.md) | Attached Tender Documents and Cascade Pruning | Accepted | 2026-12-25 |
 | [0005](0005-software-ai-and-security-domain.md) | Extend Scope to Software, AI, Consulting, and Cybersecurity Services | Accepted | 2026-12-25 |
+| [0006](0006-track-retention.md) | Keep the Newest 250 Active Tenders per Track | Accepted | 2026-12-25 |
+| [0007](0007-scheduled-import.md) | Scheduled Public Listing Import | Accepted | 2026-12-25 |
