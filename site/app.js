@@ -21,7 +21,7 @@ const TRACKS = {
   },
 };
 
-const state = { track: "canteen", tenders: [], selectedId: null, docsCache: {}, docQuery: "" };
+const state = { easy: false, track: "canteen", tenders: [], selectedId: null, docsCache: {}, docQuery: "" };
 
 const fmtINR = (v) => (v == null ? "Refer NIT" : "₹" + Number(v).toLocaleString("en-IN"));
 const fmtSize = (kb) => (!kb ? "" : kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`);
@@ -29,7 +29,7 @@ const fmtSize = (kb) => (!kb ? "" : kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` 
 const daysLeft = (isoDate) => {
   if (!isoDate) return null;
   const diff = (new Date(isoDate + "T23:59:59+05:30") - new Date()) / 86400000;
-  return Math.ceil(diff);
+  return Math.floor(diff);
 };
 
 const esc = (s) =>
@@ -42,13 +42,51 @@ function highlight(text, query) {
   return safe.replace(re, "<mark>$1</mark>");
 }
 
+const entryChecks = [
+  ["Turnover", /turn\s*over|annual revenue/i],
+  ["Experience", /experience|similar (work|project|nature)|work order|completion certificate|past performance|years? of existence/i],
+  ["Certifications", /cert[- ]?in|\biso\b|empanel|accredit|fssai|licen[cs]e|small scale industries/i],
+  ["Financial capacity", /liquid assets?|line of credit|solvency|net worth|bank guarantee|working capital/i],
+  ["Specialist team", /key (experts?|personnel)|team leader|qualified staff|resource persons?|senior engineers?|structural engineers?|team composition\b/i],
+];
+
+function assessEntry(t) {
+  const terms = (t.eligibility || []).join(" ");
+  const flags = entryChecks.filter(([, pattern]) => pattern.test(terms)).map(([name]) => name);
+  const documents = (t.eligibility || []).slice(-t.checklist_count);
+  const specific = documents.some(doc => doc.trim() && !/^(?:all )?(?:documents? )?(?:upload )?as per|^refer (?:to )?(?:the )?tender/i.test(doc.trim()));
+  const known = Boolean(t.criteria_at && t.checklist_count && specific && Number.isFinite(t.emd_inr));
+  const label = known ? (flags.length ? "Check " + flags.join(" · ") : "No common barriers detected")
+                      : "Unranked · Incomplete checklist or EMD";
+  return {known, flags, label};
+}
+
+function compareEntry(a, b) {
+  const x = a.screening, y = b.screening;
+  if (x.known !== y.known) return x.known ? -1 : 1;
+  if (x.known) {
+    const diff = x.flags.length - y.flags.length || a.emd_inr - b.emd_inr;
+    if (diff) return diff;
+  }
+  return a.bid_submission_end_date.localeCompare(b.bid_submission_end_date);
+}
+
+function screeningNote(t) {
+  if (!state.easy) return "";
+  return `<p class="screening ${t.screening.known ? "" : "unknown"}">${esc(t.screening.label)}</p>`;
+}
+
 function getTrackTenders() {
+  if (state.easy) return state.tenders;
   const allowed = new Set(TRACKS[state.track].types);
   return state.tenders.filter((t) => allowed.has(t.facility_type));
 }
 
 function populateTrackFilters() {
-  const trackCfg = TRACKS[state.track];
+  const trackCfg = state.easy ? {
+    subtitle: "Screening tenders across all five categories for lower entry requirements.",
+    types: Object.values(TRACKS).flatMap(t => t.types),
+  } : TRACKS[state.track];
   document.getElementById("track-subtitle").textContent = trackCfg.subtitle;
 
   const facSel = document.getElementById("facility");
@@ -63,6 +101,8 @@ function setTrack(track) {
   state.track = track;
   state.selectedId = null;
   const slider = document.querySelector(".track-slider");
+  slider.hidden = state.easy;
+  document.getElementById("easy-note").hidden = !state.easy;
   for (const id of ["search", "closing", "max-emd"]) document.getElementById(id).value = "";
   slider.querySelectorAll(".slider-btn").forEach((btn) => {
     const active = btn.dataset.track === track;
@@ -196,7 +236,9 @@ async function renderDetail(t) {
       <div><span>Pre-Bid Date</span><strong>${esc(t.pre_bid_date || "Refer NIT")}</strong></div>
       <div><span>Commercial Model</span><strong>${esc(t.commercial_model)}</strong></div>
     </div>
+    ${screeningNote(t)}
     <h3>Eligibility &amp; Statutory Requirements</h3>
+    ${t.criteria_at ? `<p class="card-sub">KPPP checklist checked ${esc(t.criteria_at.slice(0,10))}. Confirm mandatory and optional documents in the notice.</p>` : ""}
     <ul>${elig}</ul>
     <h3>NIT Highlights</h3>
     <p style="font-size:0.88rem;margin:0.3rem 0 0;">${esc(t.nit_highlights || "Refer official NIT document.")}</p>
@@ -228,7 +270,12 @@ async function renderDetail(t) {
 function render() {
   const trackTotal = getTrackTenders().length;
   const list = getFiltered();
+  if (state.easy) list.sort(compareEntry);
   document.getElementById("result-count").textContent = `Showing ${list.length} of ${trackTotal} active tenders`;
+  if (state.easy) {
+    document.getElementById("result-count").textContent +=
+      " · " + list.filter(t => t.screening.known).length + " ranked";
+  }
   const container = document.getElementById("tender-list");
   if (!list.length) {
     container.innerHTML = `<p class="empty-hint">No matching listings in the current index. <a href="https://kppp.karnataka.gov.in/" target="_blank" rel="noopener">Check KPPP ↗</a></p>`;
@@ -251,6 +298,7 @@ function render() {
           </div>
           <h2>${esc(t.title)}</h2>
           <div class="card-sub">${esc(t.department)} · ${esc(t.district)}</div>
+          ${screeningNote(t)}
           <div class="kpis">
             <span><strong>EMD:</strong> ${esc(fmtINR(t.emd_inr))}</span>
             <span><strong>Value:</strong> ${esc(fmtINR(t.estimated_value_inr))}</span>
@@ -273,6 +321,13 @@ async function init() {
   const data = window.portalData?.["data/tenders.json"] ?? await (await fetch("data/tenders.json")).json();
   const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
   state.tenders = (data.tenders || []).filter(t => t.bid_submission_end_date >= today);
+  state.tenders.forEach(t => { t.screening = assessEntry(t); });
+  const toggle = document.getElementById("easy-first");
+  toggle.checked = false;
+  toggle.addEventListener("change", () => {
+    state.easy = toggle.checked;
+    setTrack(state.track);
+  });
   const feeds = Object.entries(data.feeds || {}).map(([name, status]) => name + " " + status).join(" · ");
   const badge = data.source_mode === "sample" ? `<span class="badge-sample">Sample Data</span>` : "";
   document.getElementById("meta-info").innerHTML = `Last check ${esc(data.updated_at?.slice(0,16).replace("T", " ") || "n/a")} IST${badge}<br>${esc(feeds)}`;

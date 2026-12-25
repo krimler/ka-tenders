@@ -13,3 +13,4 @@ This directory tracks all significant architectural, scope, and tooling decision
 | [0007](0007-scheduled-import.md) | Scheduled Public Listing Import | Accepted | 2026-12-25 |
 | [0008](0008-five-tracks.md) | Independent AI Training, Government Workshop and Survey Tracks | Accepted | 2026-12-25 |
 | [0009](0009-password-protection.md) | Protect Tender Content on Public Static Hosting | Accepted | 2026-12-25 |
+| [0010](0010-global-easy-first.md) | Global Easy First View | Accepted | 2026-12-25 |

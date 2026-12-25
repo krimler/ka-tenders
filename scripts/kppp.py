@@ -13,17 +13,17 @@ API = KPPP_HOST + "/supplier-registration-service/v1/api/portal-service/"
 ERRORS = (OSError, HTTPException, ValueError, TypeError, KeyError, AttributeError)
 
 
-def request(path, payload=None):
+def request(path, payload=None, *, attempts=3, timeout=25):
     time.sleep(1)
     req = urllib.request.Request(API + path, data=json.dumps(payload).encode() if payload else None,
                                  headers={"Content-Type": "application/json", "Accept": "application/json",
                                           "Origin": KPPP_HOST, "Referer": KPPP_HOST + "/"})
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(req, timeout=25) as response:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 return json.load(response), int(response.headers.get("X-Total-Count", -1))
         except (OSError, HTTPException) as exc:
-            if attempt == 2 or getattr(exc, "code", 503) not in (502, 503, 504):
+            if attempt + 1 == attempts or getattr(exc, "code", 503) not in (502, 503, 504):
                 raise
             time.sleep(3 * (attempt + 1))
 
@@ -75,7 +75,7 @@ def listing(row, auction):
         if row["category"] != "SERVICES" or row["status"] != "PUBLISHED":
             return None
         item = dict(category="SERVICES", title=row["title"], tender_id=row["tenderNumber"],
-                    department=row.get("deptName"), scope=row.get("description") or "",
+                    nit_id=row.get("nitId"), department=row.get("deptName"), scope=row.get("description") or "",
                     estimated_value_inr=row.get("ecv"))
         if not classify_tender(item):
             return None

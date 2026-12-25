@@ -32,7 +32,9 @@ jobs:
           python-version: "3.12"
 
       - name: Run filter & pruner tests
-        run: python3 -m unittest discover -s tests -v
+        run: |
+          python3 -m unittest discover -s tests -v
+          node tests/ranking.mjs
 
       - name: Restore encrypted index
         env:

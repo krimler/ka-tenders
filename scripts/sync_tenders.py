@@ -16,6 +16,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from criteria import enrich
 from kppp import KPPP_HOST, fetch_live
 from extract_docs import prune_orphan_docs, safe_doc_stem
 from filter_tenders import TRACK_BY_TYPE, classify_tender
@@ -40,6 +41,7 @@ def normalize_record(raw: dict, facility: str, now_iso: str) -> dict:
     tender_id = str(raw.get("tender_id") or raw.get("tenderNumber") or raw.get("id") or "").strip()
     return {
         "tender_id": tender_id,
+        "nit_id": raw.get("nit_id"),
         "title": str(raw.get("title") or raw.get("tenderTitle") or "").strip(),
         "department": str(raw.get("department") or raw.get("deptName") or "").strip(),
         "district": str(raw.get("district") or raw.get("location") or "Karnataka").strip(),
@@ -99,6 +101,11 @@ def merge_and_prune(existing: list[dict], incoming: list[dict], ref_date: str, n
             continue
         if rec["tender_id"] in by_id:
             previous = by_id[rec["tender_id"]]
+            if (rec["nit_id"] and previous.get("nit_id") == rec["nit_id"]
+                    and rec["bid_submission_end_date"] == previous["bid_submission_end_date"]):
+                for key in ("criteria_at", "attempt_at", "checklist_count", "emd_inr", "tender_fee_inr", "eligibility"):
+                    if key in previous and key not in raw:
+                        rec[key] = previous[key]
             rec["first_seen_at"] = previous.get("first_seen_at", now_iso)
             rec["published_date"] = rec["published_date"] or previous.get("published_date", "")
         by_id[rec["tender_id"]] = rec
@@ -142,6 +149,9 @@ def main() -> int:
     ref_date = today_ist()
     before_count = len(store.get("tenders", []))
     updated = merge_and_prune(store.get("tenders", []), incoming, ref_date, now_iso)
+
+    if args.live and not args.prune_only and not args.input and store["feeds"]["Services"] != "unavailable":
+        enrich(updated, now_iso)
 
     store.update({
         "source": "kppp.karnataka.gov.in",

@@ -4,6 +4,12 @@ A minimal, zero-server GitHub Pages portal that periodically syncs active **Gove
 
 Each sync keeps the newest 250 active tenders in each of five tracks (1,250 maximum). Publication date determines recency, with first-seen date as a fallback. Older entries and their extracted documents are removed when a track exceeds its limit.
 
+## Easy first
+
+Switch on **Easy first** to compare all categories together. The list puts fewer detected requirements first, then lower earnest money deposit (EMD), then earlier deadline. It checks for experience, turnover, certifications, financial capacity and specialist staffing. Missing checklists or deposits go last. This is a keyword screen. Confirm eligibility and any additional deposits in the official notice.
+
+Daily sync retrieves up to 24 public checklists within a 100-second lookup budget, rotating through categories. Switch off to return to your previous tab.
+
 ## Tracks & Scope
 
 - **Source:** Karnataka Public Procurement Portal ([kppp.karnataka.gov.in](https://kppp.karnataka.gov.in))
