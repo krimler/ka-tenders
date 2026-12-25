@@ -2,6 +2,15 @@
 
 This directory tracks all significant architectural, scope, and tooling decisions for this project. Follow `AGENTS.md` when adding or superseding an ADR.
 
+## Current decisions
+
+- [0008](0008-five-tracks.md) extends the original domains to five independent tracks and supersedes the two-track limit in 0006.
+- [0009](0009-password-protection.md) governs publication. The JSON paths in 0003 and 0004 are local working files. Only the encrypted snapshot and unlock assets go to Pages.
+- [0010](0010-global-easy-first.md) defines the global ranking. It leaves category assignment and retention unchanged.
+- [0011](0011-daily-sync-fallback.md) documents the daily schedule, recovery when KPPP is unavailable and how to verify freshness.
+
+## Decision index
+
 | ID | Title | Status | Date |
 |----|-------|--------|------|
 | [0001](0001-domain-scope-and-filtering.md) | Domain Scope and Two-Stage Operations Filtering | Accepted | 2026-12-25 |
@@ -14,3 +23,4 @@ This directory tracks all significant architectural, scope, and tooling decision
 | [0008](0008-five-tracks.md) | Independent AI Training, Government Workshop and Survey Tracks | Accepted | 2026-12-25 |
 | [0009](0009-password-protection.md) | Protect Tender Content on Public Static Hosting | Accepted | 2026-12-25 |
 | [0010](0010-global-easy-first.md) | Global Easy First View | Accepted | 2026-12-25 |
+| [0011](0011-daily-sync-fallback.md) | Daily Sync and Local Recovery | Accepted | 2026-12-25 |
